@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-mode="zen">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1 class="brand">TaskFlow</h1>
+        <p class="subtitle" id="modeLabel">Minimalist mode • Fast &amp; clutter-free</p>
+      </div>
+      <div class="controls">
+        <button id="soundToggle" type="button" class="btn arcade-only" aria-pressed="false">SFX: On</button>
+        <button id="modeToggle" type="button" class="btn" aria-pressed="false">Engage Mode</button>
+      </div>
+    </header>
+
+    <section class="hud" aria-label="Gamification HUD">
+      <div class="hud-row">
+        <span>LVL <strong id="levelVal">1</strong></span>
+        <span>STREAK <strong id="streakVal">0</strong></span>
+        <span>XP <strong id="xpVal">0</strong></span>
+      </div>
+      <div class="xp-track" id="xpTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="xpBar" class="xp-fill"></div>
+      </div>
+      <div class="combo-wrap">
+        <div class="combo-label">
+          <span>COMBO WINDOW</span>
+          <span id="comboMult">1.0x</span>
+        </div>
+        <div class="combo-track">
+          <div id="comboFill" class="combo-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <form id="taskForm" class="composer" autocomplete="off">
+      <label class="sr-only" for="taskInput">New task</label>
+      <input id="taskInput" type="text" placeholder="Add a task…" required maxlength="140" />
+      <select id="difficultySelect" class="arcade-only" aria-label="Task difficulty">
+        <option value="10">Quick (10 XP)</option>
+        <option value="25" selected>Standard (25 XP)</option>
+        <option value="50">Boss (50 XP)</option>
+      </select>
+      <button type="submit" class="btn primary">Add</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks">
+        <button type="button" class="chip is-active" data-filter="all">All</button>
+        <button type="button" class="chip" data-filter="active">Active</button>
+        <button type="button" class="chip" data-filter="done">Done</button>
+      </div>
+      <input id="searchInput" type="search" class="search" placeholder="Search…" aria-label="Search tasks" />
+    </div>
+
+    <main>
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+    </main>
+
+    <footer class="footer">
+      <span id="remainingCount">0 left</span>
+      <button id="clearCompleted" type="button" class="link-btn">Clear done</button>
+    </footer>
+    <p class="hint">Double-click a task to edit • Press <strong>N</strong> to add • Press <strong>/</strong> to search</p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastMsg"></span>
+    <button id="undoBtn" type="button" class="btn icon">Undo</button>
+  </div>
+  <div id="levelBanner" class="level-banner" hidden>
+    LEVEL UP! <span id="levelBannerNum">2</span>
+  </div>
+  <canvas id="fxCanvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <script src="js/store.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
